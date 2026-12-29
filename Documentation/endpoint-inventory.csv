@@ -1,0 +1,22 @@
+
+Endpoint ID,Feature,Method,Endpoint,Request URL,Authentication,Status Code,Content Type,Risk ID,Request Example,Response Example,Evidence
+
+API-001,Product Search,GET,/rest/products/search,http://localhost:3000/rest/products/search?q=,Not yet verified,200,application/json,R-API-01,GET /rest/products/search?q=,"{""status"":""success"",""data"":[{""id"":1,""name"":""Apple Juice (1000ml)"",""price"":1.99}]}","Chrome DevTools Network - Product Search"
+
+API-002,Retrieve Products,GET,/api/Products,http://localhost:3000/api/Products,Not yet verified,304,application/json,R-API-02,GET /api/Products,"{""status"":""success"",""data"":[{""id"":1,""name"":""Apple Juice (1000ml)"",""price"":1.99}]}","Chrome DevTools Network - Retrieve Products"
+
+API-003,User Registration,POST,/api/Users/,http://localhost:3000/api/Users/,Not yet verified,201,application/json,R-API-03,"POST /api/Users/; registration payload not captured","{""status"":""success"",""data"":{""id"":27,""email"":""test@email.com"",""role"":""customer"",""isActive"":true}}","Chrome DevTools Network - User Registration"
+
+API-004,User Login,POST,/rest/user/login,http://localhost:3000/rest/user/login,No existing token expected,200,To verify,R-API-04,"POST /rest/user/login; credentials redacted","Response body not yet captured","Chrome DevTools Network - User Login"
+
+API-005,Retrieve Basket,GET,/rest/basket/{id},http://localhost:3000/rest/basket/6,Not yet verified,200,application/json,R-API-05,"GET /rest/basket/6","{""status"":""success"",""data"":{""id"":6,""UserId"":27,""coupon"":null,""Products"":{""id"":24,""name"":""Apple Pomace"",""price"":0.89}}}","Chrome DevTools Network - Retrieve Basket"
+
+API-006,Add Product to Basket,POST,/api/BasketItems/,http://localhost:3000/api/BasketItems/,Not yet verified,200,application/json,R-API-06,"POST /api/BasketItems/; {""ProductId"":51,""BasketId"":""6"",""quantity"":1}","{""status"":""success"",""data"":{""id"":10,""ProductId"":51,""BasketId"":""6"",""quantity"":1}}","Chrome DevTools Network - Add Product to Basket"
+
+API-007,Update Basket Quantity,PUT,/api/BasketItems/{id},http://localhost:3000/api/BasketItems/10,Not yet verified,200,application/json,R-API-07,"PUT /api/BasketItems/10; {""quantity"":2}","{""status"":""success"",""data"":{""id"":10,""ProductId"":51,""BasketId"":6,""quantity"":2}}","Chrome DevTools Network - Update Basket Quantity"
+
+API-008,Remove Product from Basket,DELETE,/api/BasketItems/{id},http://localhost:3000/api/BasketItems/10,Not yet verified,200,application/json,R-API-08,"DELETE /api/BasketItems/10; no request body recorded","{""status"":""success"",""data"":{}}","Chrome DevTools Network - Remove Basket Item"
+
+API-009,Create Delivery Address,POST,/api/Addresss/,http://localhost:3000/api/Addresss/,Not yet verified,201,application/json,R-API-09,"POST /api/Addresss/; {""country"":""south africa"",""fullName"":""test name"",""mobileNum"":145748454,""zipCode"":""0001"",""streetAddress"":""4321 test avenue"",""city"":""Pitori"",""state"":""Gauteng""}","{""status"":""success"",""data"":{""id"":7,""UserId"":27,""country"":""south africa"",""fullName"":""test name"",""mobileNum"":145748454,""zipCode"":""0001"",""streetAddress"":""4321 test avenue"",""city"":""Pitori"",""state"":""Gauteng""}}","Chrome DevTools Network - Create Delivery Address"
+
+API-010,Retrieve Delivery Addresses,GET,/api/Addresss,http://localhost:3000/api/Addresss,Authorization header observed; enforcement not yet tested,200,application/json,R-API-10,"GET /api/Addresss","{""status"":""success"",""data"":[{""UserId"":27,""id"":7,""fullName"":""test name"",""mobileNum"":145748454,""zipCode"":""0001"",""streetAddress"":""4321 test avenue"",""city"":""Pitori"",""state"":""Gauteng"",""country"":""south africa""}]}","Chrome DevTools Network - Retrieve Delivery Addresses"

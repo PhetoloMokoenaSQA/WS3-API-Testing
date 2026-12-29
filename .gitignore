@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Secrets
+.env
+.env.*
+*.har
+
+# Generated test results
+Reports/
+reports/
+test-results/
+playwright-report/
+
+# Local Postman environments
+*postman_environment.json
+*postman_environment*.json
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
